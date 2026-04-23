@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini GIS App</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-draw/dist/leaflet.draw.css"/>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+<h2>Mini GIS - Pedrito 🚢</h2>
+
+<input type="file" id="fileInput" />
+
+<button onclick="exportarCSV()">Exportar CSV</button>
+
+<div id="panel">
+    <h3>Dashboard 🚢</h3>
+    <p>Barcos en zona: <span id="contador">0</span></p>
+</div>
+
+<div id="tablaContainer">
+    <h3>Lista de Barcos</h3>
+    <table id="tabla">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Lat</th>
+                <th>Lon</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+<!-- ALERTA -->
+<div id="alerta" style="
+    position:absolute;
+    top:10px;
+    right:10px;
+    background:red;
+    color:white;
+    padding:10px;
+    display:none;
+    z-index:1000;
+">
+⚠️ Barco dentro de zona
+</div>
+
+<!-- AUDIO -->
+<audio id="alarma" src="https://www.soundjay.com/buttons/beep-07.wav"></audio>
+
+<!-- MAPA -->
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-draw/dist/leaflet.draw.js"></script>
+<script src="https://unpkg.com/shpjs@latest/dist/shp.min.js"></script>
+<script src="https://unpkg.com/papaparse@latest/papaparse.min.js"></script>
+<script src="https://unpkg.com/leaflet-pip/leaflet-pip.min.js"></script>
+<script src="https://unpkg.com/georaster/dist/georaster.browser.min.js"></script>
+<script src="https://unpkg.com/georaster-layer-for-leaflet/dist/georaster-layer-for-leaflet.min.js"></script>
+
+<script src="app.js"></script>
+
+</body>
+</html>
